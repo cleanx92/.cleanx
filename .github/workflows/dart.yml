@@ -18,7 +18,8 @@ jobs:
       - run: flutter pub add flutter_localizations --sdk=flutter
       - run: flutter pub add dev:flutter_launcher_icons
       - run: sed -i '/^flutter:$/a\  assets:\n    - assets/logo.png' pubspec.yaml
-      - run: printf 'flutter_launcher_icons:\n  android: true\n  image_path: assets/logo.png\n' > flutter_launcher_icons.yaml
+      - run: |
+          printf 'flutter_launcher_icons:\n  android: true\n  image_path: assets/logo.png\n' > flutter_launcher_icons.yaml
       - run: dart run flutter_launcher_icons
       - run: sed -i 's/android:label="cleanx"/android:label="كلين إكس"/' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
