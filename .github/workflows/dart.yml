@@ -17,7 +17,7 @@ jobs:
       - run: flutter pub add shared_preferences
       - run: flutter pub add flutter_localizations --sdk=flutter
       - run: sed -i '/^flutter:$/a\  assets:\n    - assets/logo.png' pubspec.yaml
-      - run: |
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick
           for f in android/app/src/main/res/mipmap-*/ic_launcher.png; do
             convert logo.png -resize "$(identify -format '%wx%h' "$f")" "$f"
           done
