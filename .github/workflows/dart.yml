@@ -16,7 +16,10 @@ jobs:
       - run: cp main.dart lib/main.dart && mkdir -p assets && cp logo.png assets/
       - run: flutter pub add shared_preferences
       - run: flutter pub add flutter_localizations --sdk=flutter
-      - run: flutter pub add dev:flutter_launcher_icons
+      - run: |
+          for f in android/app/src/main/res/mipmap-*/ic_launcher.png; do
+            convert logo.png -resize "$(identify -format '%wx%h' "$f")" "$f"
+          done
       - run: sed -i '/^flutter:$/a\  assets:\n    - assets/logo.png' pubspec.yaml
       - run: |
           printf 'flutter_launcher_icons:\n  android: true\n  image_path: assets/logo.png\n' > flutter_launcher_icons.yaml
